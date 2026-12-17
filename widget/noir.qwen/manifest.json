@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "noir.qwen",
+  "name": "Qwen",
+  "version": "1.0.0",
+  "author": "SubaashNair",
+  "description": "Start, stop and follow the local Qwen4 model served by Strata, from the bar",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Qwen",
+    "description": "One click starts the local Qwen4 model; a card shows its progress, use and controls",
+    "category": "Tools",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  },
+  "license": "MIT"
+}

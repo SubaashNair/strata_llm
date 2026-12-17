@@ -1,0 +1,14 @@
+#!/bin/sh
+# Claude Code running on the local Qwen4 model (Strata, http://127.0.0.1:8081).
+# Usage: claude-qwen            (interactive)   |   claude-qwen -p "task"   (one-shot)
+# Needs Qwen4 running: `local-model qwen4`. Nothing leaves the laptop except Claude Code's own update checks (disabled below).
+if ! curl -sf --max-time 3 http://127.0.0.1:8081/v1/models >/dev/null; then
+  echo "Qwen4 is not running. Start it with: local-model qwen4" >&2; exit 1
+fi
+M=qwen4-35b-a3b-balanced
+export ANTHROPIC_BASE_URL=http://127.0.0.1:8081
+export ANTHROPIC_AUTH_TOKEN=local
+export ANTHROPIC_MODEL=$M ANTHROPIC_DEFAULT_OPUS_MODEL=$M ANTHROPIC_DEFAULT_SONNET_MODEL=$M ANTHROPIC_DEFAULT_HAIKU_MODEL=$M
+export CLAUDE_CODE_MAX_CONTEXT_TOKENS=65536          # Strata serves Qwen4 with a 64k window
+export CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1
+exec claude "$@"

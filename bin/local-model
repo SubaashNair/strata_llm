@@ -1,0 +1,22 @@
+#!/bin/sh
+# Switch the local model. Only one fits in the GPU at a time.
+#   qwen4-35b-a3b-balanced  -> http://127.0.0.1:8081/v1  (Strata, strata-qwen4.service)
+#   gpt-oss-20b             -> http://127.0.0.1:8080/v1  (llama-server.service, if llama.cpp is installed)
+has_unit() { systemctl --user cat "$1" >/dev/null 2>&1; }
+
+case "${1:-status}" in
+  qwen4|qwen|smart)
+    has_unit strata-qwen4.service || { echo "strata-qwen4.service isn't installed; run the strata_llm installer." >&2; exit 1; }
+    systemctl --user start strata-qwen4.service ;;
+  gpt-oss|gptoss|fast)
+    has_unit llama-server.service || { echo "llama-server.service isn't installed (it comes with llama.cpp)." >&2; exit 1; }
+    systemctl --user start llama-server.service ;;
+  stop) systemctl --user stop strata-qwen4.service llama-server.service 2>/dev/null ;;
+  status) ;;
+  *) echo "usage: local-model [qwen4|gpt-oss|stop|status]" >&2; exit 2 ;;
+esac
+
+for p in 8080 8081; do
+  m=$(curl -s --max-time 3 127.0.0.1:$p/v1/models | python3 -c 'import sys,json;print(json.load(sys.stdin)["data"][0]["id"])' 2>/dev/null)
+  printf 'port %s: %s\n' "$p" "${m:-(not running or starting)}"
+done

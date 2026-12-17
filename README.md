@@ -6,6 +6,8 @@ Run **Qwen4-35B-A3B** on your own NVIDIA GPU with [Strata](https://github.com/Ni
 curl -fsSL https://raw.githubusercontent.com/SubaashNair/strata_llm/main/install.sh | bash
 ```
 
+![The Qwen bar widget: off, loading, ready and failed states, and its card with GPU memory, requests and Start/Stop, Code with Qwen, Log and Switch to gpt-oss buttons](docs/widget.png)
+
 Check first without changing anything:
 
 ```bash
